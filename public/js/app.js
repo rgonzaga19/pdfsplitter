@@ -28,6 +28,7 @@ const closeSplitPatternModalBtn = document.getElementById("closeSplitPatternModa
 const splitPatternForm = document.getElementById("splitPatternForm");
 const splitPatternList = document.getElementById("splitPatternList");
 const addSplitPatternBtn = document.getElementById("addSplitPatternBtn");
+const clearSplitPatternBtn = document.getElementById("clearSplitPatternBtn");
 const fileLabel = document.getElementById("fileLabel");
 const previewCanvas = document.getElementById("previewCanvas");
 const prevPreviewBtn = document.getElementById("prevPreviewBtn");
@@ -403,6 +404,23 @@ if (splitPatternForm) {
         const removeButton = event.target.closest(".split-pattern-remove");
         if (!removeButton) return;
         removeButton.closest(".split-pattern-row").remove();
+    });
+
+    clearSplitPatternBtn?.addEventListener("click", () => {
+        const wrappers = getPageWrappers();
+        const hasAppliedSplits = splitPoints.length > 0
+            || wrappers.some(wrapper => wrapper.querySelector(".split-marker.active"));
+
+        if (hasAppliedSplits) {
+            pushUndoSnapshot();
+            splitPoints = [];
+            wrappers.forEach(wrapper => {
+                wrapper.querySelector(".split-marker")?.classList.remove("active");
+            });
+        }
+
+        splitPatternList.replaceChildren();
+        updateStatsDisplay();
     });
 
     splitPatternForm.addEventListener("submit", (event) => {
