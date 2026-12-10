@@ -99,6 +99,10 @@
             <div id="stats" class="stats-container"></div>
         </div>
         <div class="editor-header-actions">
+            <button id="splitPatternBtn" class="btn btn-secondary" type="button" title="Configure split patterns">
+                <span class="material-symbols-rounded">tune</span>
+                <span class="btn-label">Split patterns</span>
+            </button>
             <button id="addPdfHeaderBtn" class="btn btn-secondary" type="button" title="Add PDF files">
                 <span class="material-symbols-rounded">add</span>
                 <span class="btn-label">Add PDF files</span>
@@ -137,27 +141,38 @@
 
     <div class="editor-body">
         <div class="workspace-heading">
-            <div><p>YOUR PDF WORKSPACE</p><h1>A little order. Page by page.</h1></div>
+            <div><h5>Organize and split PDFs</h5></div>
             <div class="workspace-tools">
                 <p>Drag pages to reorder. Use the scissors to set split points.</p>
-                <form id="splitPatternForm" class="split-pattern-form">
-                    <p class="split-pattern-hint">Group sizes repeat in order.</p>
-                    <div id="splitPatternList" class="split-pattern-list" aria-label="Split patterns">
-                        <div class="split-pattern-row">
-                            <label>Group size <input type="number" min="1" step="1" value="2" aria-label="Pages in this group"> pages</label>
-                            <button class="split-pattern-remove" type="button" aria-label="Remove split pattern" title="Remove pattern">&times;</button>
-                        </div>
-                    </div>
-                    <div class="split-pattern-actions">
-                        <button id="addSplitPatternBtn" class="btn btn-secondary" type="button">Add pattern</button>
-                        <button class="btn btn-secondary" type="submit">Apply patterns</button>
-                    </div>
-                </form>
             </div>
         </div>
         <div id="pages" class="pages-grid"></div>
     </div>
 </div>
+
+<dialog id="splitPatternModal" class="split-pattern-modal" aria-labelledby="splitPatternTitle">
+    <div class="split-pattern-modal-header">
+        <div>
+            <h2 id="splitPatternTitle">Split patterns</h2>
+            <p class="split-pattern-hint">Group sizes repeat in order.</p>
+        </div>
+        <button id="closeSplitPatternModalBtn" class="btn btn-secondary btn-icon-only" type="button" aria-label="Close split patterns">
+            <span class="material-symbols-rounded">close</span>
+        </button>
+    </div>
+    <form id="splitPatternForm" class="split-pattern-form">
+        <div id="splitPatternList" class="split-pattern-list" aria-label="Split patterns">
+            <div class="split-pattern-row">
+                <label>Group size <input type="number" min="1" step="1" value="2" aria-label="Pages in this group"> pages</label>
+                <button class="split-pattern-remove" type="button" aria-label="Remove split pattern" title="Remove pattern">&times;</button>
+            </div>
+        </div>
+        <div class="split-pattern-actions">
+            <button id="addSplitPatternBtn" class="btn btn-secondary" type="button">Add pattern</button>
+            <button class="btn btn-primary" type="submit">Apply patterns</button>
+        </div>
+    </form>
+</dialog>
 
 <div id="successMessage" class="success-message" role="dialog" aria-modal="true" aria-labelledby="successTitle">
     <div class="success-message-content">

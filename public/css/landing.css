@@ -14,9 +14,9 @@
 .page-landing .site-nav-link:hover { color: var(--ink); background: #e9ede3; }
 .landing-main { max-width: 1240px; margin: auto; padding: 0 40px; }
 .landing-hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 70px; padding: 76px 0 66px; }
-.landing-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 1.7px; display: flex; align-items: center; gap: 9px; }
+.landing-eyebrow { font-size: 12    px; font-weight: 600; letter-spacing: 1.7px; display: flex; align-items: center; gap: 9px; }
 .landing-eyebrow > span { height: 7px; width: 7px; border-radius: 50%; background: #718768; }
-.landing-intro h1 { font-family: var(--font-display); font-size: clamp(56px, 6.3vw, 84px); font-weight: 400; letter-spacing: -2.5px; line-height: 1.03; margin: 25px 0 23px; }
+.landing-intro h1 { font-family: var(--font-display); font-size: clamp(56px, 6.3vw, 84px); font-weight: 400; letter-spacing: -2.5px; line-height: 1.03; margin: 14px 0 23px; }
 .landing-intro h1 em { color: #67805c; font-weight: 400; }
 .landing-description { max-width: 410px; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .landing-assurances { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 25px; font-size: 11px; }
@@ -80,7 +80,7 @@
     .landing-main { padding: 0 22px; }
     .landing-hero { grid-template-columns: 1fr; gap: 32px; padding: 38px 0; }
     .landing-intro h1 { font-size: clamp(48px, 12vw, 68px); }
-    .landing-eyebrow { font-size: 8px; letter-spacing: 1px; }
+    .landing-eyebrow { font-size: 6px; letter-spacing: 1px; }
     .landing-description { font-size: 14px; }
     .paper-demo { margin-top: 25px; }
     .landing-workflow { padding: 30px 0; }

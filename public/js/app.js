@@ -22,6 +22,9 @@ const listViewBtn = document.getElementById("listViewBtn");
 const navLoadingIndicator = document.getElementById("navLoadingIndicator");
 const navLoadingText = document.getElementById("navLoadingText");
 const stats = document.getElementById("stats");
+const splitPatternBtn = document.getElementById("splitPatternBtn");
+const splitPatternModal = document.getElementById("splitPatternModal");
+const closeSplitPatternModalBtn = document.getElementById("closeSplitPatternModalBtn");
 const splitPatternForm = document.getElementById("splitPatternForm");
 const splitPatternList = document.getElementById("splitPatternList");
 const addSplitPatternBtn = document.getElementById("addSplitPatternBtn");
@@ -39,6 +42,14 @@ addPdfHeaderBtn.addEventListener("click", () => {
     if (!fileInput.disabled) {
         fileInput.click();
     }
+});
+
+splitPatternBtn.addEventListener("click", () => {
+    splitPatternModal.showModal();
+});
+
+closeSplitPatternModalBtn.addEventListener("click", () => {
+    splitPatternModal.close();
 });
 
 function showEditorPage() {
@@ -441,6 +452,7 @@ if (splitPatternForm) {
             marker?.classList.toggle("active", shouldSplit);
         });
         updateStatsDisplay();
+        splitPatternModal.close();
     });
 }
 
@@ -942,7 +954,7 @@ let autoScrollContainer = null;
 let autoScrollRAF = null;
 let lastDragClientY = null;
 const AUTO_SCROLL_EDGE = 90; // px from the container's edge that triggers scrolling
-const AUTO_SCROLL_MAX_SPEED = 22; // px per frame at the very edge
+const AUTO_SCROLL_MAX_SPEED = 12; // px per frame at the very edge
 
 function getAutoScrollContainer() {
     let el = pagesDiv.parentElement;
@@ -1003,6 +1015,15 @@ function startAutoScroll() {
     }
 }
 
+function updateAutoScrollPointer(clientY) {
+    if (draggedPageId === null) return;
+
+    lastDragClientY = clientY;
+    if (!autoScrollRAF) {
+        startAutoScroll();
+    }
+}
+
 function stopAutoScroll() {
     if (autoScrollRAF) {
         cancelAnimationFrame(autoScrollRAF);
@@ -1020,13 +1041,13 @@ function enableDragAndDrop(wrapper) {
         e.dataTransfer.effectAllowed = 'move';
         e.dataTransfer.setData('text/plain', draggedPageId);
         wrapper.classList.add('dragging');
-        startAutoScroll();
+        updateAutoScrollPointer(e.clientY);
     });
 
     wrapper.addEventListener('dragover', (e) => {
         e.preventDefault();
         wrapper.classList.add('drag-over');
-        lastDragClientY = e.clientY;
+        updateAutoScrollPointer(e.clientY);
     });
 
     wrapper.addEventListener('dragleave', () => {
@@ -1052,7 +1073,7 @@ function enableDragAndDrop(wrapper) {
 pagesDiv.addEventListener('dragover', (e) => {
     e.preventDefault();
     if (draggedPageId !== null) {
-        lastDragClientY = e.clientY;
+        updateAutoScrollPointer(e.clientY);
     }
 });
 
@@ -1076,6 +1097,9 @@ pagesDiv.addEventListener('drop', (e) => {
 document.addEventListener('dragover', (e) => {
     e.preventDefault();
     e.stopPropagation();
+    if (draggedPageId !== null) {
+        updateAutoScrollPointer(e.clientY);
+    }
 });
 
 document.addEventListener('drop', (e) => {

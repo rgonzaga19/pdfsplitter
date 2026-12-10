@@ -888,7 +888,7 @@ body {
     align-items: center;
     justify-content: flex-start;
     width: 100%;
-    margin-bottom: 0;
+    margin: 0;
     padding: var(--spacing-sm) var(--spacing-md);
     background: white;
     border: 1px solid var(--slate-200);
@@ -964,6 +964,11 @@ body {
     flex-direction: column;
     align-items: center;
     margin-bottom: var(--spacing-xl);
+}
+
+.page-wrapper:not(.add-page-wrapper) {
+    padding: 8px;
+    margin: -8px -8px 24px;
 }
 
 .page-wrapper.dragging {
